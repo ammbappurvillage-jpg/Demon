@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/", "destination": "/api/index?route=dashboard" },
+    { "source": "/health", "destination": "/api/index?route=health" },
+    { "source": "/api/status", "destination": "/api/index?route=status" },
+    { "source": "/api/setup", "destination": "/api/index?route=setup" },
+    { "source": "/api/webhook", "destination": "/api/index?route=webhook" }
+  ],
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 30,
+      "includeFiles": "{templates/**,config.py,messages.py,utils.py,webui.py}"
+    }
+  }
+}
